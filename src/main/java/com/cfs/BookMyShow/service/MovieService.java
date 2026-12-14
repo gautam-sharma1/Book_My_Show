@@ -20,8 +20,8 @@ public class MovieService {
         return movieRepository.findAll();
     }
     public Movie getMovieById(Long Id){
-       // OLDER CODE: return movieRepository.findById(Id).orElseThrow(()-> new RuntimeException("movie not found by id"+Id));
-       return movieRepository.findById(Id).orElseThrow(()-> new ResourceNotFoundException("movie not found by id"+Id)); // NEW: answers 404 Not Found
+    
+       return movieRepository.findById(Id).orElseThrow(()-> new ResourceNotFoundException("movie not found by id"+Id)); 
 
     }
 
@@ -35,8 +35,7 @@ public class MovieService {
         return movieRepository.findByGenre(Genre);
     }
     public Movie updateMovie(Long MovieId,Movie movie){
-       // OLDER CODE: Movie ExistingMovie= movieRepository.findById(MovieId).orElseThrow(()->new RuntimeException("movie not found by id"+MovieId));
-       Movie ExistingMovie= movieRepository.findById(MovieId).orElseThrow(()->new ResourceNotFoundException("movie not found by id"+MovieId)); // NEW: answers 404 Not Found
+       Movie ExistingMovie= movieRepository.findById(MovieId).orElseThrow(()->new ResourceNotFoundException("movie not found by id"+MovieId)); 
         ExistingMovie.setGenre(movie.getGenre());
         ExistingMovie.setDescription(movie.getDescription());
         ExistingMovie.setLanguage(movie.getLanguage());
@@ -50,8 +49,8 @@ public class MovieService {
     }
 
     public String deleteMovie(Long MovieId ){
-        // OLDER CODE: Movie movie= movieRepository.findById(MovieId).orElseThrow(() -> new RuntimeException("movie not found by id " + MovieId));
-        Movie movie= movieRepository.findById(MovieId).orElseThrow(() -> new ResourceNotFoundException("movie not found by id " + MovieId)); // NEW: answers 404 Not Found
+        
+        Movie movie= movieRepository.findById(MovieId).orElseThrow(() -> new ResourceNotFoundException("movie not found by id " + MovieId)); 
          movieRepository.delete(movie);
          return "deleted movie Successfully";
 
