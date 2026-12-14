@@ -10,5 +10,5 @@ import java.util.Optional;
 
 @Repository
 public interface TheaterRepository extends JpaRepository<Theater,Long> {
-    List<Theater> findByCityId(Long Cityid); // note jis chiz ki repository hai vahi chej ham retrun me lenge ya find karenge
+    List<Theater> findByCityId(Long Cityid); 
 }
