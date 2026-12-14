@@ -14,17 +14,6 @@ import java.time.LocalDateTime;
 import java.util.HashMap;
 import java.util.Map;
 
-/*
- HANDLES 403 FORBIDDEN = "I know exactly who you are, and you are not allowed."
-
- THE DIFFERENCE FROM 401 (very common interview question):
-   401 Unauthorized -> you are not logged in. Fix: log in.
-   403 Forbidden    -> you ARE logged in, but you lack the role. Logging in again
-                       will not help; a USER calling DELETE /api/movies/1 gets this.
-
- Same reason as the entry point: this happens in the filter chain, so your
- GlobalExceptionHandler cannot catch it. We produce the same JSON shape.
-*/
 @Component
 public class JwtAccessDeniedHandler implements AccessDeniedHandler {
 
