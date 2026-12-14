@@ -28,6 +28,5 @@ public class ScreenController {
     @GetMapping("/theater/{theaterid}")
     public ResponseEntity<List<Screen>> getScreenByTheaterId(@PathVariable Long theaterid){
         return ResponseEntity.ok(screenService.getScreenByTheaterId(theaterid));
-    }//Ek theater me bahot saare rooms hote hai ✔️
- //👉 Aur har room me sirf 1 screen hoti hai that is why Screen is in List
+    }
 }
