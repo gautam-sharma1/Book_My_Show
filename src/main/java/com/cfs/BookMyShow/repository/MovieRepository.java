@@ -9,7 +9,7 @@ import java.util.List;
 
 @Repository
 public interface MovieRepository extends JpaRepository<Movie,Long> {
-    List<Movie> findByGenre(String Genre); // note jis chiz ki repository hai vahi chej ham retrun me lenge ya find karenge
+    List<Movie> findByGenre(String Genre); 
    List<Movie> findByLanguage(String Language);
   List<Movie>  findByTitleContainingIgnoreCase(String Title);
 }
