@@ -12,10 +12,9 @@ import java.util.List;
 
 @Service
 @RequiredArgsConstructor
-//👉 “Services should communicate with other services, not directly with repositories, to maintain separation of concerns.”
+
 public class TheaterService {
     private final TheaterRepository theaterRepository;
-//    private final CityRepository cityRepository; // directly cityRepository ka acccess nahi dena hota
     private final CityService cityservice;
     public Theater addTheater(TheaterRequest request){
           City   city = cityservice.getCityById(request.getCityId());
@@ -31,8 +30,8 @@ public class TheaterService {
       return  theaterRepository.findAll();
     }
     public Theater gettheaterByid(Long id){
-        // OLDER CODE: return theaterRepository.findById(id).orElseThrow(()-> new RuntimeException("theater not found by id"+id));
-        return theaterRepository.findById(id).orElseThrow(()-> new ResourceNotFoundException("theater not found by id"+id)); // NEW: answers 404 Not Found
+        
+        return theaterRepository.findById(id).orElseThrow(()-> new ResourceNotFoundException("theater not found by id"+id)); 
     }
 
     public List<Theater> getTheaterByCity(Long cityid){
