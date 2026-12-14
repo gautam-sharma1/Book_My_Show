@@ -23,8 +23,8 @@ public class  SeatService {
       return seatRepository.findByScreenId(screenId);
     }
     public Seat getSeatById(Long seatId){
-     // OLDER CODE: return   seatRepository.findById(seatId).orElseThrow(()-> new RuntimeException("  seat not found by id "+seatId));
-     return   seatRepository.findById(seatId).orElseThrow(()-> new ResourceNotFoundException("  seat not found by id "+seatId)); // NEW: answers 404 Not Found
+     
+     return   seatRepository.findById(seatId).orElseThrow(()-> new ResourceNotFoundException("  seat not found by id "+seatId)); 
 
     }
 }
