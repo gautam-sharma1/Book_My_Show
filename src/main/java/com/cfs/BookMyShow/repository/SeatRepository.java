@@ -9,5 +9,5 @@ import java.util.List;
 
 @Repository
 public interface SeatRepository extends JpaRepository<Seat,Long> {
-    List<Seat> findByScreenId(Long Screenid); // note jis chiz ki repository hai vahi chej ham retrun me lenge ya find karenge
+    List<Seat> findByScreenId(Long Screenid); 
 }
