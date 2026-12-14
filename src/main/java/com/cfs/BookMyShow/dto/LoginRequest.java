@@ -19,9 +19,7 @@ public class LoginRequest {
   @Email(message = "email must be a valid email address")
   private String email;
 
-  // Deliberately NO @Size here, unlike UserRequest. A login form must not tell an
-  // attacker "passwords are at least 6 characters" - that is free information.
-  // We just need to know something was typed.
+  
   @NotBlank(message = "password is required")
   private String password;
 
