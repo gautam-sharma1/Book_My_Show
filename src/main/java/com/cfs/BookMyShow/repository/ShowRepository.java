@@ -17,9 +17,6 @@ import java.util.Optional;
 public interface  ShowRepository extends JpaRepository<Show,Long> {
     List<Show> findByMovieId(Long MovieId);
 
-    // PESSIMISTIC_WRITE = SELECT ... FOR UPDATE. It locks the show row in the DB so that
-    // two users booking the SAME show wait for each other instead of running at the same time.
-    // This is what stops the same seat from being sold twice.
     @Lock(LockModeType.PESSIMISTIC_WRITE)
     @Query("SELECT s FROM Show s WHERE s.id = :showId")
     Optional<Show> findByIdForUpdate(@Param("showId") Long showId);
