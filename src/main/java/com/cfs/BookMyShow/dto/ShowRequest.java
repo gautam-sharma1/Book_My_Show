@@ -22,7 +22,7 @@ public class ShowRequest {
    @NotNull(message = "screenId is required")
    private Long  screenId;
 
-  // @FutureOrPresent stops anyone creating a show for a date that has already passed.
+  
   @NotNull(message = "showDate is required")
   @FutureOrPresent(message = "showDate cannot be in the past")
   private LocalDate showDate;
@@ -32,8 +32,7 @@ public class ShowRequest {
 
     private LocalTime endTime;
 
-    // @Positive = must be greater than zero. Stops free or negative-priced tickets,
-    // which would have made totalPrice negative in BookingService.
+    
     @NotNull(message = "ticketPrice is required")
     @Positive(message = "ticketPrice must be greater than 0")
     private Double ticketPrice;
