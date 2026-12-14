@@ -38,13 +38,13 @@ public class ShowService {
     return showRepository.findAll();
     }
     public Show getShowById(Long id){
-    // OLDER CODE: return showRepository.findById(id).orElseThrow(()-> new RuntimeException(" show not found by id "+id));
-    return showRepository.findById(id).orElseThrow(()-> new ResourceNotFoundException(" show not found by id "+id)); // NEW: answers 404 Not Found
+
+    return showRepository.findById(id).orElseThrow(()-> new ResourceNotFoundException(" show not found by id "+id)); 
     }
-    // same as getShowById but takes a DB lock on the show row, used only while booking
+    
     public Show getShowByIdForUpdate(Long id){
-    // OLDER CODE: return showRepository.findByIdForUpdate(id).orElseThrow(()-> new RuntimeException(" show not found by id "+id));
-    return showRepository.findByIdForUpdate(id).orElseThrow(()-> new ResourceNotFoundException(" show not found by id "+id)); // NEW: answers 404 Not Found
+    
+    return showRepository.findByIdForUpdate(id).orElseThrow(()-> new ResourceNotFoundException(" show not found by id "+id)); 
     }
     public List<Show>  getShowByMovieId(Long movieId){
 return showRepository.findByMovieId(movieId);
